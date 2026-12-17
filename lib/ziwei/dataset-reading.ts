@@ -43,7 +43,7 @@ function compareRank(a: Rank, b: Rank): number {
 export function datasetFileForYear(year: number): string | null {
   if (!Number.isInteger(year) || year < 1900 || year > 2100) return null;
   const file = path.join(process.cwd(), 'data', 'v4', `year-${year}.jsonl.zst`);
-  return existsSync(file) ? file : null;
+  return existsSync(/*turbopackIgnore: true*/ file) ? file : null;
 }
 
 export async function lookupDatasetReading(q: DatasetQuery): Promise<DatasetTopics | null> {

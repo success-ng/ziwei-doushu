@@ -190,7 +190,7 @@ export async function readTranslationCache(key: string, root = process.cwd()): P
     return null;
   }
   try {
-    const raw = await readFile(file, 'utf8');
+    const raw = await readFile(/*turbopackIgnore: true*/ file, 'utf8');
     return parseCachedTopics(JSON.parse(raw));
   } catch {
     return null;
