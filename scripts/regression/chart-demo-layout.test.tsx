@@ -50,13 +50,14 @@ assert.ok(panelClass.includes('h-[min(44rem,80dvh)]'), 'panel must have a viewpo
 assert.ok(panelClass.includes('min-h-0') && panelClass.includes('min-w-0'));
 assert.match(html, /class="[^"]*overflow-y-auto[^"]*overscroll-contain[^"]*min-h-0/,
   'history must remain the scrollable flex child');
-assert.equal((html.match(/class="flex-shrink-0 /g) ?? []).length, 1,
-  'first paint is still loading the dataset, so only the topic bar is mounted');
+assert.equal((html.match(/class="flex-shrink-0 /g) ?? []).length, 2,
+  'topic bar and follow-up input are both mounted');
 const insightSrc = readFileSync(new URL('../../components/InsightPanel.tsx', import.meta.url), 'utf8');
 assert.match(insightSrc, /className="flex-shrink-0 px-2 pt-2\.5 pb-2"/, 'topic bar must not shrink');
-assert.match(
+assert.match(insightSrc, /className="flex-shrink-0 px-3 pb-3 pt-2"/, 'follow-up input must not shrink');
+assert.doesNotMatch(
   insightSrc,
   /datasetStatus === 'absent' && \([\s\S]*className="flex-shrink-0 px-3 pb-3 pt-2"/,
-  'follow-up input must not shrink when there is no dataset essay',
+  'follow-up input stays mounted whether or not a dataset essay is present',
 );
 console.log('Chart demo has one real time navigation and bounded-panel/scroll-child styles');

@@ -213,7 +213,7 @@ export default function PalaceCell({
         <div className="flex flex-wrap gap-x-1">
           {minorStars.map(s => (
             <span key={s.name} className="text-[9px] leading-tight" style={{ color: 'var(--t-faint)', opacity: 0.75 }}>
-              {s.name}{s.brightnessRaw ? `[${s.brightnessRaw}]` : ''}{s.siHua && <SiHuaBadge siHua={s.siHua} />}
+              {term(s.name)}{s.brightnessRaw ? `[${term(s.brightnessRaw)}]` : ''}{s.siHua && <SiHuaBadge siHua={s.siHua} />}
             </span>
           ))}
         </div>
@@ -225,9 +225,9 @@ export default function PalaceCell({
           className="flex flex-col items-start mt-1 pt-0.5 text-[8px] leading-tight"
           style={{ borderTop: '1px dashed var(--t-border)', color: 'var(--t-faint)' }}
         >
-          <span data-shier-shen="boshi" className="text-violet-500/70">{shierShen.boshi}</span>
-          <span data-shier-shen="jiangQian">{shierShen.jiangQian}</span>
-          <span data-shier-shen="suiQian">{shierShen.suiQian}</span>
+          <span data-shier-shen="boshi" className="text-violet-500/70">{term(shierShen.boshi)}</span>
+          <span data-shier-shen="jiangQian">{term(shierShen.jiangQian)}</span>
+          <span data-shier-shen="suiQian">{term(shierShen.suiQian)}</span>
         </div>
       )}
 

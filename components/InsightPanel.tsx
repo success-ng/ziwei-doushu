@@ -491,7 +491,7 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
         )}
 
         <AnimatePresence initial={false}>
-          {datasetStatus === 'absent' && messages.map((msg, i) => {
+          {messages.map((msg, i) => {
             if (msg.role === 'user' && msg.hidden) return null;
 
             if (msg.role === 'user') {
@@ -538,8 +538,7 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
         </AnimatePresence>
       </div>
 
-      {/* ── Input：chỉ khi không có bài trong bộ dữ liệu ── */}
-      {datasetStatus === 'absent' && (
+      {/* ── Input ── */}
       <div className="flex-shrink-0 px-3 pb-3 pt-2" style={{ borderTop: '1px solid var(--t-border)' }}>
         <div className="flex gap-2">
           <input
@@ -570,7 +569,6 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
           </button>
         </div>
       </div>
-      )}
 
     </div>
   );

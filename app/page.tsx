@@ -368,7 +368,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
               className="rounded-xl p-4 mt-1.5"
               style={{ border: `1px solid ${c.goldLine}`, background: c.featureBg }}>
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-sm font-semibold" style={{ color: c.goldSolid }}>{term(sel)}</span>
+                <span className="text-sm font-semibold" style={{ color: c.goldSolid }}>{sel ? term(sel) : ''}</span>
                 <span className="text-[11px] px-2 py-0.5 rounded-full" style={{ color: c.tagText, border: `1px solid ${c.goldLine}` }}>{t(selInfo.attr)}</span>
               </div>
               <p className="text-xs leading-relaxed" style={{ color: c.textSecond }}>{t(selInfo.brief)}</p>

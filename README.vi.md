@@ -18,9 +18,9 @@ Thầy Ni Hại Hạ để lại trong «Thiên Kỷ» một bản ghi giảng T
 
 Chúng tôi muốn nhiều người hơn có thể học môn này một cách có hệ thống. Vì vậy **nguyên văn cổ thư, ghi chú trên lớp, mã lập lá số và dữ liệu lá số** được công bố cùng nhau: người đọc vừa quay lại bài giảng để đối chiếu, vừa tự tính lại.
 
-Chúng tôi đã tách [17 tập ghi hình, tổng cộng 1.604.675 khung hình](./research/nishi-video-reading/README.md#五数字总览). GPT-6.2 Astra, Kimi K3.1 Pro và DeepSeek V4.1 Flash mỗi bên ghi một bản. Ba bản được so từng mục; chỗ còn nghi thì xem lại bài gốc. Kết quả là [26.337 mục ghi chú có mốc thời gian](https://renhuai123.github.io/nishi-ziwei-biji/zuizhong/).
+Chúng tôi đã tách [17 tập ghi hình, tổng cộng 1,604,675 khung hình](./research/nishi-video-reading/README.md#五数字总览). GPT-6.2 Astra, Kimi K3.1 Pro và DeepSeek V4.1 Flash mỗi bên ghi một bản. Ba bản được so từng mục; chỗ còn nghi thì xem lại bài gốc. Kết quả là [26,337 mục ghi chú có mốc thời gian](https://renhuai123.github.io/nishi-ziwei-biji/zuizhong/).
 
-Theo lục thập hoa giáp, bộ máy v3.2 lập **518.400 lá số** và sinh khoảng **896 triệu đoạn luận giải**, gồm bản mệnh, mười hai đại hạn và lưu niên từ 1 đến 120 tuổi. [Dữ liệu gốc khoảng **2,362 TB**](#open-data), nén còn khoảng 38,58 GB, có thể tải từng phần.
+Theo lục thập hoa giáp, bộ máy v3.2 lập **518,400 lá số** và sinh khoảng **896 triệu đoạn luận giải**, gồm bản mệnh, mười hai đại hạn và lưu niên từ 1 đến 120 tuổi. [Dữ liệu gốc **2.362 TB**](#open-data), nén còn khoảng 38.58 GB, có thể tải từng phần.
 
 Tử Vi Đẩu Số là công trình đầu tiên chúng tôi làm tại [Ouranic](https://ouranic.cn/?from=gh-readme). Chúng tôi muốn nối cổ thư, bài giảng và việc thực hành. Ví dụ khi đọc tới «tam phương tứ chính», có thể từ nguyên văn cổ thư mở đúng đoạn thầy Ni vẽ trên bảng, rồi mở một lá số và tự tìm bốn cung đó.
 
@@ -28,7 +28,7 @@ Tử Vi Đẩu Số là công trình đầu tiên chúng tôi làm tại [Ourani
 
 ## 2. Cách làm và phần kỹ thuật
 
-<p align="center"><img src="./docs/guide/overview-en.svg" alt="17 tập bài giảng được chỉnh thành 26.337 mục. Bộ máy lập lá số từ thông tin sinh. Chỉ mục ngày trỏ tới luận giải của 518.400 lá số." width="780"></p>
+<p align="center"><img src="./docs/guide/overview-en.svg" alt="17 tập bài giảng được chỉnh thành 26,337 mục. Bộ máy lập lá số từ thông tin sinh. Chỉ mục ngày trỏ tới luận giải của 518,400 lá số." width="780"></p>
 
 <p align="center"><a href="#reading-example">Đối chiếu bài giảng</a> · <a href="#chart-example">Ví dụ lập lá số</a> · <a href="#index-example">Tra ngoại tuyến</a> · <a href="#results">Xem kết quả</a></p>
 
@@ -57,7 +57,7 @@ Ba hình nối cùng một nhóm cung. Đầu đường chéo có mũi tên hay 
 
 ### 2. Từ một đoạn video đến một mục tra được
 
-**Trước hết canh theo thời gian.** 17 tập được chia thành 613 đoạn; 23.282 câu phụ đề, mỗi câu một khung hình. Astra, Kimi và DeepSeek mỗi bên ghi thầy nói gì, viết gì, tay chỉ đâu. Phần tóm tắt của từng bên để riêng. Kho giữ [51 bản thảo và 3.121 hình vẽ lại](./research/nishi-video-reading-sanjia/).
+**Trước hết canh theo thời gian.** 17 tập được chia thành 613 đoạn; 23,282 câu phụ đề, mỗi câu một khung hình. Astra, Kimi và DeepSeek mỗi bên ghi thầy nói gì, viết gì, tay chỉ đâu. Phần tóm tắt của từng bên để riêng. Kho giữ [51 bản thảo và 3,121 hình vẽ lại](./research/nishi-video-reading-sanjia/).
 
 **Rồi đối chỗ khác nhau.** Những cách viết khác nhau về cùng một chỗ được xếp trên một dòng, giấu tên mô hình rồi mới chọn. Chỗ lời nói còn tranh cãi thì nghe lại; cử chỉ và chữ phấn thì xem các khung trước sau. Ví dụ [196 chỗ GPT-6.3 Astra xem lại](./research/nishi-video-reading-final/README.md#三怎么做出来的): lúc đó 122 chỗ được viết vào ghi chú, 74 chỗ để [vòng này](#latest) kiểm tiếp.
 
@@ -96,7 +96,7 @@ Cũng có thể mở [trích nguyên văn](./lib/classics/data/quanshu.ts) «T�
 
 ### 4. Tra một lá số thì cần tải những tệp nào?
 
-[Bản dữ liệu cuối](https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition) chia theo lục thập hoa giáp thành 60 tệp, mỗi tệp 8.640 lá. Khi tra một lá, dùng chỉ mục để biết tên tệp, rồi chỉ tải tệp đó.
+[Bản dữ liệu cuối](https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition) chia theo lục thập hoa giáp thành 60 tệp, mỗi tệp 8,640 lá. Khi tra một lá, dùng chỉ mục để biết tên tệp, rồi chỉ tải tệp đó.
 
 Ví dụ nam sinh lúc 20:10 ngày 4 tháng 7 năm 1985 tại Thượng Hải. Công cụ tra ngoại tuyến đổi giờ đồng hồ sang giờ mặt trời thực, rồi ra ngày 17 tháng 5 năm Ất Sửu. Thêm giờ Tuất và giới tính thì được mã lá số `01-05-17-10-male`.
 
@@ -115,25 +115,25 @@ Ví dụ nam sinh lúc 20:10 ngày 4 tháng 7 năm 1985 tại Thượng Hải. C
     <tr><th width="140">Đã công bố</th><th>Dùng để làm gì</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="https://renhuai123.github.io/nishi-ziwei-biji/zuizhong/">Ghi chú trên lớp</a></td><td>Tra 26.337 mục theo thời gian, đối lời nói, chữ trên bảng và cử chỉ.</td></tr>
+    <tr><td><a href="https://renhuai123.github.io/nishi-ziwei-biji/zuizhong/">Ghi chú trên lớp</a></td><td>Tra 26,337 mục theo thời gian, đối lời nói, chữ trên bảng và cử chỉ.</td></tr>
     <tr><td><a href="#engine">Bộ máy lập lá số</a></td><td>Lập lá số tại máy, kiểm sao trong mười hai cung và tứ hóa.</td></tr>
-    <tr><td><a href="#datasets">Bộ dữ liệu lá số</a></td><td>Trong 518.400 lá, tra bản mệnh, đại hạn và lưu niên.</td></tr>
+    <tr><td><a href="#datasets">Bộ dữ liệu lá số</a></td><td>Trong 518,400 lá, tra bản mệnh, đại hạn và lưu niên.</td></tr>
   </tbody>
 </table>
 
 <a name="open-data"></a>
 
-### Trong 2,362 TB dữ liệu có gì?
+### Trong 2.362 TB dữ liệu có gì?
 
-Mỗi lá số triển khai theo 13 chủ đề. Bản mệnh có 13 đoạn, mười hai đại hạn có 156 đoạn, 120 lưu niên có 1.560 đoạn, cộng **1.729 đoạn**.
+Mỗi lá số triển khai theo 13 chủ đề. Bản mệnh có 13 đoạn, mười hai đại hạn có 156 đoạn, 120 lưu niên có 1,560 đoạn, cộng **1,729 đoạn**.
 
-<p align="center"><a href="https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition"><img src="./docs/guide/dataset-en.svg" alt="Bộ dữ liệu Tử Vi Đẩu Số, gốc 2,362 TB, nén còn 38,58 GB. 518.400 lá, mỗi lá 1.729 đoạn, tổng 896.313.600 đoạn luận giải." width="780"></a></p>
+<p align="center"><a href="https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition"><img src="./docs/guide/dataset-en.svg" alt="Bộ dữ liệu Tử Vi Đẩu Số, gốc 2.362 TB, nén còn 38.58 GB. 518,400 lá, mỗi lá 1,729 đoạn, tổng 896,313,600 đoạn luận giải." width="780"></a></p>
 
 **[Tải bản cuối](https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition)** · [Tra một lá theo ngày](#offline) · [Danh mục tệp](https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/MANIFEST.json) · [Bảng SHA-256](https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/SHA256SUMS.txt)
 
-**518.400 lá từ đâu ra?** Trong lục thập hoa giáp, mỗi năm có 12 tháng âm lịch hợp lệ, mỗi tháng đánh số 30 ngày, mỗi ngày 12 giờ địa chi, rồi chia nam nữ: `60 × 12 × 30 × 12 × 2`. Mỗi tổ hợp là một mã lá số. Phần luận giải do Ouranic v3.2 sinh theo quy tắc, dùng để tra, so và tính lại. Con số này đếm nội dung chương trình sinh ra, không dùng để đo độ đúng của dự đoán ngoài đời.
+**518,400 lá từ đâu ra?** Trong lục thập hoa giáp, mỗi năm có 12 tháng âm lịch hợp lệ, mỗi tháng đánh số 30 ngày, mỗi ngày 12 giờ địa chi, rồi chia nam nữ: `60 × 12 × 30 × 12 × 2`. Mỗi tổ hợp là một mã lá số. Phần luận giải do Ouranic v3.2 sinh theo quy tắc, dùng để tra, so và tính lại. Con số này đếm nội dung chương trình sinh ra, không dùng để đo độ đúng của dự đoán ngoài đời.
 
-Chỉ mục lịch kèm theo phủ từ năm 4713 trước Công nguyên đến năm 2099, tổng 2.488.070 ngày. Ngoài ra có giờ mặt trời thực của 35.050 địa điểm thuộc 241 quốc gia và vùng lãnh thổ, cùng 6.220.800 bản ghi chuyển cung của lưu nguyệt, lưu nhật và lưu thời.
+Chỉ mục lịch kèm theo phủ từ năm 4713 trước Công nguyên đến năm 2099, tổng 2,488,070 ngày. Ngoài ra có giờ mặt trời thực của 35,050 địa điểm thuộc 241 quốc gia và vùng lãnh thổ, cùng 6,220,800 bản ghi chuyển cung của lưu nguyệt, lưu nhật và lưu thời.
 
 <a name="一本轮更新2026-12-15"></a>
 
@@ -145,7 +145,7 @@ Chỉ mục lịch kèm theo phủ từ năm 4713 trước Công nguyên đến 
 
 **Chỉnh ghi chú «Thiên Kỷ».** Lần này xem lại 418 mục, gồm 74 chỗ còn nghi từ lần trước và 344 mục liên quan. 272 mục sửa lời, 146 mục chỉ thêm ghi chú hiệu đính. 29 câu hỏi cũ đã làm rõ, còn 45 câu. Thêm 3 mục chuyển từ «chắc» sang «có thể».
 
-> **Chắc 26.289 · Có thể 47 · Không xác định được 1**
+> **Chắc 26,289 · Có thể 47 · Không xác định được 1**
 >
 > Mức này chỉ nói chúng tôi nắm lời gốc và hình đến đâu. Ghi chú do AI và chương trình sắp xếp, chưa được người đối từng mục.
 
@@ -160,7 +160,7 @@ Trong [đoạn này](https://renhuai123.github.io/nishi-ziwei-biji/zuizhong/P25.
 
 <a name="紫微斗数数据集最终版"></a>
 
-**Bản cuối của bộ dữ liệu Tử Vi Đẩu Số.** Mỗi lá có bản mệnh, mười hai đại hạn và lưu niên từ 1 đến 120 tuổi, do Ouranic v3.2 sinh. JSONL gốc 2,362 TB, nén còn khoảng 38,58 GB. Chỉ tra một lá thì tải chỉ mục trước, rồi lấy đúng tệp hoa giáp.
+**Bản cuối của bộ dữ liệu Tử Vi Đẩu Số.** Mỗi lá có bản mệnh, mười hai đại hạn và lưu niên từ 1 đến 120 tuổi, do Ouranic v3.2 sinh. JSONL gốc 2.362 TB, nén còn khoảng 38.58 GB. Chỉ tra một lá thì tải chỉ mục trước, rồi lấy đúng tệp hoa giáp.
 
 [Tra một lá](#offline) · [Tải bản cuối](https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition) · [Tải bản nhẹ](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v5.0-1950-2050)
 
@@ -191,7 +191,7 @@ Xem trước [trang lúc đang chỉnh](#walkthrough), hoặc mở thẳng [80 n
 
 GPT-6.2 Astra, Kimi K3.1 Pro và DeepSeek V4.1 Flash mỗi bên sắp 17 tập. Chúng tôi chia theo thứ tự giảng thành 613 đoạn, đối từng mục với phụ đề, tiếng và hình. Mỗi đoạn trong ghi chú gọi là một «khối».
 
-Bản cuối dùng 18.234 mục của Astra, 3.827 mục của Kimi, 1.406 mục của DeepSeek, và 2.870 mục được viết lại theo kết quả kiểm. Ba bản thảo gốc vẫn tra được. Việc chỉnh có AI hỗ trợ, chưa được người xác minh từng mục.
+Bản cuối dùng 18,234 mục của Astra, 3,827 mục của Kimi, 1,406 mục của DeepSeek, và 2,870 mục được viết lại theo kết quả kiểm. Ba bản thảo gốc vẫn tra được. Việc chỉnh có AI hỗ trợ, chưa được người xác minh từng mục.
 
 [Cách sắp](./research/nishi-video-reading-final/README.md#三怎么做出来的) · [Thống kê từng tập](./research/nishi-video-reading-final/数据/统计.json)
 
@@ -221,8 +221,8 @@ Khi chọn bản, hãy xem có cần đại hạn và lưu niên hay không. Ch�
 
 | Bản | Nội dung | Sau nén |
 | --- | --- | ---: |
-| [Bản cuối](https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition) | 518.400 lá, có bản mệnh, đại hạn, lưu niên, kèm chỉ mục lịch | 38,58 GB |
-| [Bản nhẹ v5.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v5.0-1950-2050) | 1950–2050, luận giải bản mệnh của 885.360 lá | 332 MB |
+| [Bản cuối](https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition) | 518,400 lá, có bản mệnh, đại hạn, lưu niên, kèm chỉ mục lịch | 38.58 GB |
+| [Bản nhẹ v5.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v5.0-1950-2050) | 1950–2050, luận giải bản mệnh của 885,360 lá | 332 MB |
 
 <a name="offline"></a>
 <a name="下载流式解压与离线查询final-edition"></a>
@@ -261,17 +261,17 @@ Mã lá số của ví dụ này là `01-05-17-10-male`. `--extract` hiện tóm
 
 | Hạng mục | Số lượng hoặc phạm vi |
 | --- | --- |
-| Chỉ mục lịch | Từ năm 4713 trước Công nguyên đến năm 2099, 2.488.070 ngày dương lịch |
-| Lá số | 60 tệp hoa giáp, mỗi tệp 8.640 lá, tổng 518.400 lá |
-| Bản mệnh | Mỗi lá 13 đoạn, tổng 6.739.200 đoạn |
-| Đại hạn | Mỗi lá 12 bước, tổng 80.870.400 đoạn |
-| Lưu niên | Mỗi lá từ 1 đến 120 tuổi, tổng 808.704.000 đoạn |
-| Cộng các mục trên | 896.313.600 đoạn luận giải |
-| Lưu nguyệt, lưu nhật, lưu thời | Thêm 6.220.800 bản ghi chuyển cung |
-| Tài liệu kèm | Giờ mặt trời thực của 35.050 địa điểm thuộc 241 quốc gia và vùng; bảng 64 quẻ dương trạch trong «Thiên Kỷ» |
+| Chỉ mục lịch | Từ năm 4713 trước Công nguyên đến năm 2099, 2,488,070 ngày dương lịch |
+| Lá số | 60 tệp hoa giáp, mỗi tệp 8,640 lá, tổng 518,400 lá |
+| Bản mệnh | Mỗi lá 13 đoạn, tổng 6,739,200 đoạn |
+| Đại hạn | Mỗi lá 12 bước, tổng 80,870,400 đoạn |
+| Lưu niên | Mỗi lá từ 1 đến 120 tuổi, tổng 808,704,000 đoạn |
+| Cộng các mục trên | 896,313,600 đoạn luận giải |
+| Lưu nguyệt, lưu nhật, lưu thời | Thêm 6,220,800 bản ghi chuyển cung |
+| Tài liệu kèm | Giờ mặt trời thực của 35,050 địa điểm thuộc 241 quốc gia và vùng; bảng 64 quẻ dương trạch trong «Thiên Kỷ» |
 | Tệp phát hành | 60 tệp hoa giáp, 3 tệp dữ liệu kèm, script truy vấn, danh mục, tệp kiểm, tổng 66 tệp |
 
-JSONL gốc lớn 2.362.348.330.494 byte, khoảng 2,36 TB. Nên giải nén đến đâu đọc đến đó. Ví dụ sau khi cài [jq](https://jqlang.org/), xem bản ghi đầu của tệp Ất Sửu như sau.
+JSONL gốc lớn 2,362,348,330,494 byte, khoảng 2.36 TB. Nên giải nén đến đâu đọc đến đó. Ví dụ sau khi cài [jq](https://jqlang.org/), xem bản ghi đầu của tệp Ất Sửu như sau.
 
 ```bash
 zstd -dc --long=27 jiazi-01-yichou.jsonl.zst | head -n 1 | jq '{k, jzName, wxj, mingBranch, natalKeys: (.natal|keys), daxianSteps: (.daxian|length), liunianAges: (.liunian|length), flow12: (.flow12|length)}'
@@ -295,7 +295,7 @@ shasum -a 256 -c SHA256SUMS.txt --ignore-missing
 zstd -d --long=27 year-1990.jsonl.zst
 ```
 
-Mỗi dòng là một lá. Cả bộ 101 năm có 11.509.680 đoạn luận giải bản mệnh. Bản này lập theo chỉ số giờ địa chi, không hiệu chỉnh giờ mặt trời thực theo nơi sinh.
+Mỗi dòng là một lá. Cả bộ 101 năm có 11,509,680 đoạn luận giải bản mệnh. Bản này lập theo chỉ số giờ địa chi, không hiệu chỉnh giờ mặt trời thực theo nơi sinh.
 
 | Trường | Nghĩa |
 |------|------|
@@ -317,11 +317,11 @@ Mỗi dòng là một lá. Cả bộ 101 năm có 11.509.680 đoạn luận gi�
 
 | Bản | Phạm vi | Sau nén |
 | --- | --- | ---: |
-| [v6.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v6.0-all-humanity) | 1900–2099, 516.984 lá, có đại hạn và lưu niên | 30,16 GB |
-| [v4.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v4.0-13d) | 1950–2026, luận giải bản mệnh của 674.976 lá | 161 MB |
-| [v3.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v3.0-samples) | 1924–1983, 518.400 mẫu lấy 30 ngày mỗi tháng | 5,5 GB |
+| [v6.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v6.0-all-humanity) | 1900–2099, 516,984 lá, có đại hạn và lưu niên | 30.16 GB |
+| [v4.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v4.0-13d) | 1950–2026, luận giải bản mệnh của 674,976 lá | 161 MB |
+| [v3.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v3.0-samples) | 1924–1983, 518,400 mẫu lấy 30 ngày mỗi tháng | 5.5 GB |
 
-**Trước khi dùng v3.0, hãy lọc ngày không có thật.** Bản cũ cố định lấy ngày 1 đến 30 mỗi tháng, gồm cả 30 tháng 2 và 29 tháng 2 của năm không nhuận. Có 2.520 mẫu như vậy; nội dung trùng với các bản ghi đầu tháng 3. Bản cuối và v3.0 trùng tổng số, nhưng cách đánh mã và cách lấy mẫu khác nhau.
+**Trước khi dùng v3.0, hãy lọc ngày không có thật.** Bản cũ cố định lấy ngày 1 đến 30 mỗi tháng, gồm cả 30 tháng 2 và 29 tháng 2 của năm không nhuận. Có 2,520 mẫu như vậy; nội dung trùng với các bản ghi đầu tháng 3. Bản cuối và v3.0 trùng tổng số, nhưng cách đánh mã và cách lấy mẫu khác nhau.
 
 Sau khi tải ba phần và `SHA256SUMS.txt`, có thể ghép trên macOS hoặc Linux.
 
@@ -402,7 +402,7 @@ Phần kiểm tra phủ ngày dương lịch, giờ mùa hè, Lập Xuân, thán
 
 ## Lời gốc của thầy Ni trong «Thiên Kỷ · Tử Vi Đẩu Số»
 
-[Tra lời gốc theo buổi giảng](./docs/tianji-ziwei/) gồm 14 buổi và 2 đoạn bổ sung, tổng 1.848 câu trích ngắn. Muốn tìm «Tử Vi tại Tý», xem [buổi 5 thượng](./docs/tianji-ziwei/5上.md). Muốn tìm «Sát Phá Lang», xem [buổi 13 thượng](./docs/tianji-ziwei/13上.md). Bấm thời gian cạnh mỗi mục để về đúng chỗ trên video gốc.
+[Tra lời gốc theo buổi giảng](./docs/tianji-ziwei/) gồm 14 buổi và 2 đoạn bổ sung, tổng 1,848 câu trích ngắn. Muốn tìm «Tử Vi tại Tý», xem [buổi 5 thượng](./docs/tianji-ziwei/5上.md). Muốn tìm «Sát Phá Lang», xem [buổi 13 thượng](./docs/tianji-ziwei/13上.md). Bấm thời gian cạnh mỗi mục để về đúng chỗ trên video gốc.
 
 Khi nói về cha mẹ, anh chị em và con cái, thầy Ni cũng nhắc giới hạn của việc xét lục thân. Có thể nghe liền [so sánh các môn](https://www.bilibili.com/video/BV1KJsLekEfA?p=3&t=195), [xét lục thân](https://www.bilibili.com/video/BV1KJsLekEfA?p=3&t=1527) và [lời giải thích sau đó](https://www.bilibili.com/video/BV1KJsLekEfA?p=3&t=1543) ở buổi 2 thượng. Tài liệu khóa học chỉ để học và tham khảo.
 
@@ -418,7 +418,7 @@ Khi nói về cha mẹ, anh chị em và con cái, thầy Ni cũng nhắc giới
 <details>
 <summary>Ghi chú từng khung đời đầu, lá số vẽ lại và cách sắp</summary>
 
-[Bản thứ nhất](./research/nishi-video-reading/) sắp 17 tập, 1.604.675 khung hình theo phụ đề và hình. Gặp «ở đây», «cung này», phải xem hướng ngón tay, chữ trên bảng và lá số xuất hiện ngay sau. Chỗ camera không quay tới vẫn có thể không nhận ra.
+[Bản thứ nhất](./research/nishi-video-reading/) sắp 17 tập, 1,604,675 khung hình theo phụ đề và hình. Gặp «ở đây», «cung này», phải xem hướng ngón tay, chữ trên bảng và lá số xuất hiện ngay sau. Chỗ camera không quay tới vẫn có thể không nhận ra.
 
 - [Tóm tắt từng tập](./research/nishi-video-reading/summaries/) gồm 344 mục, có mốc video.
 - [Ghi chú có hình](./research/nishi-video-reading/康奈尔笔记/) có 193 sơ đồ và 26 lá số vẽ lại. Hình vẽ lại có thể sai; khi trích hãy đối với lời trên lớp.
@@ -1136,10 +1136,10 @@ Bản ghi thứ nhất vẽ lại chữ trên bảng và lá số ngay cạnh ph
 <a name="上一轮更新2026-12-01-三家-ai-独立学习笔记"></a>
 
 - **14 tháng 12.** Kiểm lại 196 câu hỏi lúc đó, xác nhận 122 câu. Việc chỉnh 74 câu còn lại xem [cập nhật lần này](#latest).
-- **13 tháng 12.** Phát hành [v6.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v6.0-all-humanity), gồm 516.984 lá các năm 1900–2099.
+- **13 tháng 12.** Phát hành [v6.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v6.0-all-humanity), gồm 516,984 lá các năm 1900–2099.
 - **12 tháng 12.** Phát hành [v5.0](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v5.0-1950-2050), tải dữ liệu bản mệnh theo năm.
 - **6 tháng 12.** Gộp [ghi chú 17 tập](./research/nishi-video-reading-final/), xếp ba cách viết cạnh nhau theo thời gian.
-- **1 tháng 12.** Công bố [51 bản ghi độc lập](./research/nishi-video-reading-sanjia/), gồm 3.121 sơ đồ.
+- **1 tháng 12.** Công bố [51 bản ghi độc lập](./research/nishi-video-reading-sanjia/), gồm 3,121 sơ đồ.
 
 [Xem 80 ca có hình trước khi gộp](./research/nishi-video-reading-sanjia/README.md#三80-个案例三家画同一处)
 
