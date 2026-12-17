@@ -1,18 +1,19 @@
 /**
  * 越南出生钟表时间：民用时 UTC+7，中央经线 105°E。
  *
- * 中国不传 utcOffsetMinutes，经度修正仍是 (经度 − 120) × 4，不走均时差。
- * 越南传 420，修正是 (经度 − 105) × 4。河内 105.8° 约为 +3.2 分钟，不是相对 120° 的 −56.8 分钟。
+ * 中国不传 utcOffsetMinutes，中央经线仍是 120°，并与原仓库一样计入均时差。
+ * 越南传 420，经度修正是 (经度 − 105) × 4。河内 105.8° 约为 +3.2 分钟，不是相对 120° 的 −56.8 分钟。
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PROVINCES, VIETNAM_CITIES, VIETNAM_DEFAULT_LONGITUDE, VIETNAM_UTC_OFFSET_MINUTES } from '../../lib/ziwei/cities';
-import { calcTrueSolarBranch, formToBirthInfo, formToSearchParams, searchParamsToForm, solarMeridian } from '../../lib/ziwei/share';
+import { formToBirthInfo, formToSearchParams, searchParamsToForm, solarMeridian } from '../../lib/ziwei/share';
+import { calculateTrueSolarTime } from '../../lib/ziwei/true-solar-time';
 import type { BirthFormState } from '../../components/BirthForm';
 
 const shareSrc = readFileSync(new URL('../../lib/ziwei/share.ts', import.meta.url), 'utf8');
-assert.equal(shareSrc.includes('calculateTrueSolarTime'), false, '排盘换日仍用经度修正，不改走 calculateTrueSolarTime');
-assert.equal(shareSrc.includes('equationOfTime'), false, '中国与越南表单路径都不加均时差');
+assert.equal(shareSrc.includes('calculateTrueSolarTime'), true, '预览和提交共用真太阳时');
+assert.match(shareSrc, /utcOffsetMinutes:\s*form\.utcOffsetMinutes/, '越南时区要传进真太阳时');
 
 assert.equal(VIETNAM_UTC_OFFSET_MINUTES, 420);
 assert.equal(VIETNAM_DEFAULT_LONGITUDE, 105.8);
@@ -48,16 +49,23 @@ assert.equal(
   '越南城市不进中国省市列表',
 );
 
-function legacyBranch(clockHour: number, clockMinute: number, longitude: number): number {
-  const solar = ((clockHour * 60 + clockMinute + (longitude - 120) * 4) % 1440 + 1440) % 1440;
-  if (solar >= 1380 || solar < 60) return 0;
-  return Math.floor((solar - 60) / 120) + 1;
+function clockBranch(
+  clockHour: number,
+  clockMinute: number,
+  longitude: number,
+  utcOffsetMinutes?: number,
+  date: { year: number; month: number; day: number } = { year: 2002, month: 5, day: 15 },
+): number {
+  return calculateTrueSolarTime({
+    ...date,
+    clockHour,
+    clockMinute,
+    longitude,
+    utcOffsetMinutes,
+  }).branch;
 }
 
-assert.equal(calcTrueSolarBranch(14, 0, 116.4), legacyBranch(14, 0, 116.4), '不传偏移：北京 116.4° 仍按 (经度−120)×4');
-assert.equal(calcTrueSolarBranch(9, 16, 116.4), legacyBranch(9, 16, 116.4));
-assert.equal(calcTrueSolarBranch(23, 30, 100), legacyBranch(23, 30, 100));
-assert.equal(calcTrueSolarBranch(14, 0, 116.4, 480), legacyBranch(14, 0, 116.4), '显式 480 与省略偏移同为东经 120°');
+assert.equal(clockBranch(14, 0, 116.4), clockBranch(14, 0, 116.4, 480), '显式 480 与省略偏移同为东经 120°');
 
 const hanoiCorrection = (105.8 - 105) * 4;
 const mistakenMeridian120 = (105.8 - 120) * 4;
@@ -71,15 +79,14 @@ function branchFromClockPlus(clockHour: number, clockMinute: number, correctionM
   return Math.floor((solar - 60) / 120) + 1;
 }
 
-assert.equal(calcTrueSolarBranch(14, 0, 105.8, 420), branchFromClockPlus(14, 0, hanoiCorrection));
-assert.equal(calcTrueSolarBranch(14, 0, 105.8, 420), 7, '14:00 河内加 3.2 分钟仍是未时');
-assert.equal(calcTrueSolarBranch(14, 30, 105.8, 420), 7);
-assert.equal(calcTrueSolarBranch(1, 10, 105.8, 420), 1, '01:10 河内是丑时');
-assert.equal(calcTrueSolarBranch(2, 40, 105.8, 420), 1, '02:40 河内仍是丑时，没有多加 1 小时');
+assert.equal(clockBranch(14, 0, 105.8, 420), 7, '14:00 河内加经度修正和均时差仍是未时');
+assert.equal(clockBranch(14, 30, 105.8, 420), 7);
+assert.equal(clockBranch(1, 10, 105.8, 420), 1, '01:10 河内是丑时');
+assert.equal(clockBranch(2, 40, 105.8, 420), 1, '02:40 河内仍是丑时，没有多加 1 小时');
 assert.equal(branchFromClockPlus(2, 40, hanoiCorrection + 60), 2, '若多加 60 分钟，02:40 会变成寅时');
-assert.equal(calcTrueSolarBranch(0, 50, 105.8, 420), 0, '00:50 河内仍是早子时');
-assert.equal(calcTrueSolarBranch(1, 2, 105.8, 420), 1, '01:02 河内真太阳时约 01:05，丑时');
-assert.equal(calcTrueSolarBranch(1, 2, 105.8), 0, '同一钟表若按北京经线 120° 修正，01:02 会落在子时');
+assert.equal(clockBranch(0, 50, 105.8, 420), 0, '00:50 河内仍是早子时');
+assert.equal(clockBranch(1, 2, 105.8, 420), 1, '01:02 河内是丑时');
+assert.equal(clockBranch(1, 2, 105.8), 0, '同一钟表若按北京经线 120° 修正，01:02 会落在子时');
 
 function formAt(overrides: Partial<BirthFormState> = {}): BirthFormState {
   return {
@@ -128,12 +135,12 @@ const china = formAt({
   longitude: 116.4,
 });
 assert.equal(china.utcOffsetMinutes, undefined);
-assert.equal(pick(formToBirthInfo(china)).hour, legacyBranch(14, 0, 116.4));
-assert.deepEqual(pick(formToBirthInfo(china)), { year: 2002, month: 5, day: 15, hour: legacyBranch(14, 0, 116.4) });
+assert.equal(pick(formToBirthInfo(china)).hour, clockBranch(14, 0, 116.4));
+assert.deepEqual(pick(formToBirthInfo(china)), { year: 2002, month: 5, day: 15, hour: clockBranch(14, 0, 116.4) });
 
 const hanoiAfternoon = formToBirthInfo(hanoi('14', '30'));
-assert.equal(hanoiAfternoon.hour, calcTrueSolarBranch(14, 30, 105.8, 420));
-assert.equal(hanoiAfternoon.hour, branchFromClockPlus(14, 30, hanoiCorrection));
+assert.equal(hanoiAfternoon.hour, clockBranch(14, 30, 105.8, 420));
+assert.equal(hanoiAfternoon.hour, 7);
 assert.deepEqual(pick(hanoiAfternoon), { year: 2002, month: 5, day: 15, hour: 7 }, '2002-05-15 14:30 河内男命仍是未时');
 
 assert.deepEqual(
@@ -197,7 +204,7 @@ assert.equal(oldLink.utcOffsetMinutes, undefined, '没有 tz 的旧链接仍是�
 assert.equal(oldLink.longitude, 116.4);
 assert.equal(
   formToBirthInfo({ ...formAt(), ...oldLink, year: '1990', month: '6', day: '1' }).hour,
-  legacyBranch(14, 0, 116.4),
+  clockBranch(14, 0, 116.4, undefined, { year: 1990, month: 6, day: 1 }),
 );
 
 const tz480 = searchParamsToForm(new URLSearchParams('y=2000&m=1&d=1&tz=480&lo=116.4'));

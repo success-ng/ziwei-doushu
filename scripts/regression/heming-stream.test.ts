@@ -12,6 +12,7 @@ const body = `export function makeRun(ctx) {
     setAnalyzing,setAnalysis,setAnalysisError,setChartA,setChartB,fetch,
     setApiMissing,analysisRef} = ctx;
   const useCallback = (fn) => fn;
+  const t = (zh) => zh;
   ${source.slice(start, end)}
   return runAnalysis;
 }`;

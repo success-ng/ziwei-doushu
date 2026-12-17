@@ -314,6 +314,8 @@ export const VI: Record<string, string> = {
   '（请选择城市）': '(hãy chọn thành phố)',
   '经度': 'Kinh độ',
   '时差': 'Lệch giờ',
+  '总时差': 'Tổng lệch giờ',
+  '（含均时差）': ' (gồm phương trình thời gian)',
   '分钟': 'phút',
   '* 倪海厦批命用真太阳时，建议填写出生地以自动校正时辰':
     '* Thầy Nghê xem số theo chân thái dương thời. Nên điền nơi sinh để tự chỉnh giờ.',
