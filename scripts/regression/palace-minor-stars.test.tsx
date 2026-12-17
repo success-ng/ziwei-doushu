@@ -3,6 +3,7 @@ import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import PalaceCell from '../../components/PalaceCell';
 import { generateChart } from '../../lib/ziwei/algorithm';
+import { iztroLabel } from '../../lib/ziwei/iztro-label';
 import type { BirthInfo } from '../../lib/ziwei/types';
 
 // The repository preserves JSX for Next; tsx's standalone runner uses the
@@ -21,7 +22,8 @@ for (const birth of samples) {
   for (const palace of chart.palaces) {
     const html = renderToStaticMarkup(React.createElement(PalaceCell, { palace }));
     for (const star of palace.stars) {
-      assert.ok(html.includes(star.name), `${palace.name} is missing ${star.name}`);
+      const shown = iztroLabel(star.name, 'vi-VN');
+      assert.ok(html.includes(shown), `${palace.name} is missing ${shown}`);
       if (star.type === 'minor') minorCount++;
     }
   }
@@ -32,6 +34,17 @@ const palace = generateChart(samples[0]).palaces[0];
 const html = renderToStaticMarkup(React.createElement(PalaceCell, {
   palace: { ...palace, stars: [{ name: '测试杂耀', type: 'minor', brightnessRaw: '庙', siHua: '禄' }] },
 }));
-assert.match(html, /测试杂耀\[庙\]/, 'minor star brightness should be visible');
-assert.match(html, />禄<\//, 'minor star sihua should be visible when present');
+assert.match(html, /测试杂耀\[Miếu\]/, 'minor star brightness should be visible');
+assert.match(html, />Lộc<\//, 'minor star sihua should be visible when present');
 console.log(`PalaceCell renders all stars in ${samples.length} charts, including ${minorCount} minor stars`);
+
+const zh = generateChart(samples[0]);
+const vi = generateChart(samples[0], { language: 'vi-VN' });
+assert.equal(vi.ziweiPos, zh.ziweiPos, 'vi-VN bySolar must keep the same 紫微 palace');
+assert.equal(vi.wuxingJu, zh.wuxingJu, 'vi-VN bySolar must keep the same 五行局');
+assert.equal(vi.mingGongBranch, zh.mingGongBranch);
+assert.deepEqual(
+  vi.palaces.map(p => ({ name: p.name, branch: p.branch, stars: p.stars.map(s => s.name + (s.siHua ?? '') + (s.brightnessRaw ?? '')) })),
+  zh.palaces.map(p => ({ name: p.name, branch: p.branch, stars: p.stars.map(s => s.name + (s.siHua ?? '') + (s.brightnessRaw ?? '')) })),
+  'vi-VN bySolar must store Chinese names so brightness and patterns still match',
+);

@@ -4,6 +4,7 @@ import BirthForm from '@/components/BirthForm';
 import ChartBoard from '@/components/ChartBoard';
 import InsightPanel from '@/components/InsightPanel';
 import { generateChart } from '@/lib/ziwei/algorithm';
+import { iztroLanguageOf } from '@/lib/ziwei/iztro-label';
 import type { BirthInfo, ZiweiChart, Palace } from '@/lib/ziwei/types';
 import { useI18n } from '@/components/LanguageProvider';
 import LanguageToggle from '@/components/LanguageToggle';
@@ -21,7 +22,7 @@ import LanguageToggle from '@/components/LanguageToggle';
 export default function ChartPage() {
   const [chart, setChart] = useState<ZiweiChart | null>(null);
   const [selectedPalace, setSelectedPalace] = useState<Palace | null>(null);
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   // ── 未起盘：展示出生信息表单 ──
   if (!chart) {
@@ -36,7 +37,7 @@ export default function ChartPage() {
           <br />
           {t('（本页为引擎 Demo，完整商业版界面不在开源范围；排盘内核完全开放。）')}
         </p>
-        <BirthForm onSubmit={(info: BirthInfo) => setChart(generateChart(info))} />
+        <BirthForm onSubmit={(info: BirthInfo) => setChart(generateChart(info, { language: iztroLanguageOf(locale) }))} />
       </main>
     );
   }

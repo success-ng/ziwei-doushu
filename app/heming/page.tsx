@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import BirthForm, { type BirthFormState } from '@/components/BirthForm';
 import { formToBirthInfo } from '@/lib/ziwei/share';
 import { generateChart as buildChart } from '@/lib/ziwei/algorithm';
+import { iztroLanguageOf } from '@/lib/ziwei/iztro-label';
 import type { BirthInfo, ZiweiChart } from '@/lib/ziwei/types';
 import { useTheme } from '@/components/ThemeProvider';
 import { useI18n } from '@/components/LanguageProvider';
@@ -53,7 +54,7 @@ export default function HemingPage() {
   const router = useRouter();
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   // ─── 双方命盘状态 ─────────────────────────────────────────
   const [chartA, setChartA] = useState<ZiweiChart | null>(null);
@@ -76,11 +77,11 @@ export default function HemingPage() {
   // 开源版不含后端 /api/generate：直接用本仓库的排盘引擎在浏览器里起盘
   const generateChart = useCallback(async (info: BirthInfo): Promise<ZiweiChart | null> => {
     try {
-      return buildChart(info);
+      return buildChart(info, { language: iztroLanguageOf(locale) });
     } catch {
       return null;
     }
-  }, []);
+  }, [locale]);
 
   // 表单是否填齐
   const isFormReady = (f: BirthFormState | null): boolean =>

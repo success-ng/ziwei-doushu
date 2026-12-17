@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { STEMS, SI_HUA_TABLE } from '@/lib/ziwei/constants';
 import type { ZiweiChart } from '@/lib/ziwei/types';
 import { useI18n } from '@/components/LanguageProvider';
+import { iztroLabel } from '@/lib/ziwei/iztro-label';
 
 export type TimeView = 'mingpan' | 'daxian' | 'liunian';
 
@@ -45,7 +46,8 @@ export default function TimeNav({
   onViewChange,
   onYearChange,
 }: TimeNavProps) {
-  const { t, tf, term } = useI18n();
+  const { t, tf, locale } = useI18n();
+  const term = (name: string) => iztroLabel(name, locale === 'vi' ? 'vi-VN' : 'zh-CN');
   const currentDx = chart.daXians[chart.currentDaXianIndex];
 
   // 计算当前叠加四化信息

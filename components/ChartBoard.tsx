@@ -7,6 +7,7 @@ import { boshiShenName, jiangQianShenName, suiQianShenName } from '@/lib/ziwei/s
 import PalaceCell from './PalaceCell';
 import TimeNav, { type TimeView, getYearStemIndex, buildSiHuaOverlay } from './TimeNav';
 import { useI18n } from '@/components/LanguageProvider';
+import { iztroLabel } from '@/lib/ziwei/iztro-label';
 
 interface ChartBoardProps {
   chart: ZiweiChart;
@@ -55,7 +56,8 @@ function getSanFangSiZheng(branch: number): [number, number, number, number] {
 const ANIMATION_ORDER = [5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4];
 
 export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHuaClick }: ChartBoardProps) {
-  const { t, tf, term } = useI18n();
+  const { t, tf, locale } = useI18n();
+  const term = (name: string) => iztroLabel(name, locale === 'vi' ? 'vi-VN' : 'zh-CN');
   const [selectedBranch, setSelectedBranch] = useState<number | null>(null);
   const [timeView, setTimeView] = useState<TimeView>('mingpan');
   const [liunianYear, setLiunianYear] = useState<number>(new Date().getFullYear());

@@ -4,6 +4,7 @@ import type { Palace, Star } from '@/lib/ziwei/types';
 import { STEMS, BRANCHES } from '@/lib/ziwei/constants';
 import clsx from 'clsx';
 import { useI18n } from '@/components/LanguageProvider';
+import { iztroLabel } from '@/lib/ziwei/iztro-label';
 
 interface ShierShenDisplay {
   boshi: string;
@@ -45,7 +46,8 @@ const SiHuaBadge = ({
   label?: string;
   onClick?: (e: React.MouseEvent) => void;
 }) => {
-  const { term } = useI18n();
+  const { locale } = useI18n();
+  const term = (name: string) => iztroLabel(name, locale === 'vi' ? 'vi-VN' : 'zh-CN');
   return (
     <span
       className={clsx(
@@ -66,7 +68,8 @@ export default function PalaceCell({
   palace, onClick, onStarClick, isSelected, isSanFang, delay = 0,
   overlayStarSiHua, overlayLabel, onSiHuaClick, shierShen,
 }: PalaceCellProps) {
-  const { term, locale } = useI18n();
+  const { locale } = useI18n();
+  const term = (name: string) => iztroLabel(name, locale === 'vi' ? 'vi-VN' : 'zh-CN');
   const { branch, stem, name, stars, daXianAge, isCurrentDaXian, isMingGong, isShenGong } = palace;
   const ganzhi = `${term(STEMS[stem])} ${term(BRANCHES[branch])}`;
 
